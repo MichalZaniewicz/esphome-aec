@@ -311,7 +311,10 @@ void AECSpeexDspComponent::loop() {
 }
 
 bool AECSpeexDspComponent::start_i2s_() {
-  i2s_chan_config_t channel_config = I2S_CHANNEL_DEFAULT_CONFIG(static_cast<i2s_port_t>(this->i2s_port_), I2S_ROLE_MASTER);
+  // ESP-IDF 6.1 dropped i2s_port_t for a plain int; take the type from the struct so both build.
+  using i2s_port_id_t = decltype(i2s_chan_config_t::id);
+  i2s_chan_config_t channel_config =
+      I2S_CHANNEL_DEFAULT_CONFIG(static_cast<i2s_port_id_t>(this->i2s_port_), I2S_ROLE_MASTER);
   channel_config.dma_desc_num = 6;
   channel_config.dma_frame_num = 256;
   channel_config.auto_clear = true;

@@ -268,8 +268,10 @@ CONFIG_SCHEMA = cv.All(
 
 async def to_code(config):
     # Required by the no-fallback SIMD FFT backend selected in config.h.
-    from esphome.components.esp32 import add_idf_component
+    from esphome.components.esp32 import add_idf_component, include_builtin_idf_component
     add_idf_component(name="espressif/esp-dsp", ref="1.8.2")
+    # ESPHome leaves the I2S driver out of the build unless a component asks for it.
+    include_builtin_idf_component("esp_driver_i2s")
 
     # SpeexDSP is vendored inside this component (speexdsp/), so no IDF
     # managed component needs to be added here.
